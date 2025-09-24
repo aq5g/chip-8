@@ -115,14 +115,6 @@ loop() {
     struct timeval start_time;
     gettimeofday(&start_time, NULL);
 
-    // if (timediff_us(&start_time, &last_instruction_time) >= INSTRUCTION_PERIOD_US){
-    //     if (chip8_emu.wait_key_press_flag){
-    //         chip8_exec_intruction_Fx0A();
-    //     }else{
-    //         chip8_instruction_execute();
-    //         last_instruction_time = start_time;
-    //     }
-    // }
     if (chip8_emu.wait_key_press_flag){
         chip8_exec_intruction_Fx0A();
     }else if (timediff_us(&start_time, &last_instruction_time) >= INSTRUCTION_PERIOD_US){

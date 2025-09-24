@@ -7,13 +7,6 @@
  so some demos and games are not suitable.
  */
 
-/*
- 要实现chip8模拟器，还需要3个部分
- 屏幕映射、键盘映射、时钟
- 这3部分放到外部来实现
- 而在实现时，还需要一些状态变量辅助(draw_flag、wait_key_press_flag)
- */
-
 #define unknown_instruction(high, low) \
     do { \
         fprintf(stderr, "Unknown instruction: 0x%x %x\n", high, low); \
@@ -291,15 +284,6 @@ chip8_instruction_execute(){
             printf("Wait for key instruction\n");
             chip8_emu.wait_key_press_flag = TRUE;
             chip8_emu.x_Fx0A = x;
-        //     while(TRUE){
-        //         for(uint8_t key_index = 0; key_index < KEYBOARD_SIZE; key_index++){
-        //             if ( chip8_emu.keyboard[key_index] ){
-        //                 chip8_emu.V[x] = key_index;
-        //                 goto KEY_PRESS;
-        //             }
-        //         }
-        //     }
-        // KEY_PRESS:
             break;
         case 0x15:
             p("delay timer = V[0x%x] = %d\n", x, chip8_emu.V[x]);
